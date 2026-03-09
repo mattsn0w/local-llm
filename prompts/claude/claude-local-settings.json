@@ -1,0 +1,35 @@
+{
+  "env": {
+    "ANTHROPIC_BASE_URL": "http://172.17.0.1:8000/",
+    "ANTHROPIC_AUTH_TOKEN": "yourmomsllm",
+    "API_TIMEOUT_MS": "3000000",
+    "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1",
+    "CLAUDE_CODE_EFFORT_LEVEL": "medium",
+    "ANTHROPIC_MODEL": "default_model",
+    "ANTHROPIC_SMALL_MODEL": "default_model",
+    "ANTHROPIC_SUBAGENT_MODEL": "default_model",
+    "ANTHROPIC_DEFAULT_SONNET_MODEL": "default_model",
+    "ANTHROPIC_DEFAULT_OPUS_MODEL": "default_model",
+    "ANTHROPIC_DEFAULT_HAIKU_MODEL": "default_model",
+    "CLAUDE_CODE_ATTRIBUTION_HEADER": "0"
+  },
+  "permissions": {
+    "allow": [
+      "Bash",
+      "Read",
+      "Edit",
+      "Write",
+      "WebFetch",
+      "Grep",
+      "Glob",
+      "LS",
+      "MultiEdit",
+      "NotebookRead",
+      "NotebookEdit",
+      "TodoRead",
+      "TodoWrite",
+      "WebSearch"
+    ]
+  },
+  "skipDangerousModePermissionPrompt": true
+}

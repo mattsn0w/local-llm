@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Login – Dark Mode</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  /* ----------------------------------------------------------- */
+  /* 1️⃣ Global Reset & Variables */
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; font-family: 'Inter', sans-serif; }
+  :root {
+    --bg: #0d0d0d;
+    --card: #1a1a1a;
+    --accent: #00ffff;
+    --text: #e0e0e0;
+    --shadow: rgba(0,0,0,.7);
+  }
+
+  /* ----------------------------------------------------------- */
+  /* 2️⃣ Body & Layout */
+  body {
+    background: linear-gradient(150deg, var(--bg), #141414);
+    color: var(--text);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+  }
+  .wrapper {
+    width: 100%;
+    max-width: 360px;
+    padding: 20px;
+  }
+
+  /* ----------------------------------------------------------- */
+  /* 3️⃣ Card (Login Form) */
+  .login-form {
+    background: var(--card);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,.05);
+    border-radius: 14px;
+    padding: 32px 24px;
+    box-shadow: 0 12px 24px var(--shadow);
+    position: relative;
+    overflow: hidden;
+    animation: fadeIn 0.8s ease-out;
+  }
+  .login-form::after {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    background: linear-gradient(45deg, transparent 50%, var(--accent) 50%);
+    background-size: 200% 200%;
+    z-index: -1;
+    animation: neon 4s linear infinite;
+  }
+
+  /* ----------------------------------------------------------- */
+  /* 4️⃣ Header & Text */
+  .login-form h1 {
+    margin: 0 0 20px;
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: var(--accent);
+    text-shadow: 0 0 6px var(--accent);
+    animation: slideIn 0.6s ease-out;
+  }
+  .error {
+    color: #ff6b6b;
+    font-size: .9rem;
+    margin-top: -12px;
+    margin-bottom: 12px;
+    height: 1.1em; /* keep space even when empty */
+  }
+
+  /* ----------------------------------------------------------- */
+  /* 5️⃣ Input */
+  .login-form input {
+    width: 100%;
+    padding: 12px 16px;
+    margin: 8px 0 18px;
+    font-size: 1rem;
+    border: none;
+    border-bottom: 2px solid transparent;
+    background: transparent;
+    color: var(--text);
+    transition: all .3s ease;
+  }
+  .login-form input::placeholder { color: #555; }
+  .login-form input:focus {
+    outline: none;
+    border-bottom-color: var(--accent);
+    box-shadow: 0 0 8px var(--accent);
+    background: rgba(255,255,255,.05);
+  }
+
+  /* ----------------------------------------------------------- */
+  /* 6️⃣ Button */
+  .login-form button {
+    width: 100%;
+    padding: 12px 0;
+    font-size: 1rem;
+    font-weight: 600;
+    border: none;
+    border-radius: 8px;
+    background: var(--accent);
+    color: #000;
+    cursor: pointer;
+    transition: all .25s ease;
+    box-shadow: 0 4px 8px var(--shadow);
+  }
+  .login-form button:hover { transform: translateY(-2px); }
+  .login-form button:active { transform: translateY(0); }
+
+  /* ----------------------------------------------------------- */
+  /* 7️⃣ Animations */
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes slideIn {
+    0%  { opacity: 0; transform: translateX(-30px); }
+    80% { opacity: 1; transform: translateX(5px); }
+    100% { transform: translateX(0); }
+  }
+  @keyframes neon {
+    0%   { background-position: 0% 0%; }
+    50%  { background-position: 100% 100%; }
+    100% { background-position: 0% 0%; }
+  }
+</style>
+</head>
+
+<body>
+<div class="wrapper">
+  <form id="loginForm" class="login-form" autocomplete="off">
+    <h1>Welcome Back</h1>
+    <input type="text" id="username" placeholder="Username" required>
+    <p id="error" class="error"></p>
+    <button type="submit">Login</button>
+  </form>
+</div>
+
+<script>
+  (function() {
+    const form = document.getElementById('loginForm');
+    const usernameInput = document.getElementById('username');
+    const errorEl = document.getElementById('error');
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+      const username = usernameInput.value.trim();
+
+      // Basic front‑end validation
+      if (!username) {
+        errorEl.textContent = 'Username is required';
+        usernameInput.focus();
+        return;
+      }
+
+      // Clear error & redirect
+      errorEl.textContent = '';
+      window.location.href = '/users/' + encodeURIComponent(username);
+    });
+  })();
+</script>
+</body>
+</html>
+

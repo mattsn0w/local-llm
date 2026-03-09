@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Username Login</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            background-color: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .login-container {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            width: 300px;
+            text-align: center;
+        }
+
+        .login-container h1 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .login-container input[type="text"] {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box; /* Important to prevent padding from expanding the width */
+        }
+
+        .login-container button {
+            background-color: #4CAF50;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 16px;
+        }
+
+        .login-container button:hover {
+            background-color: #3e8e41;
+        }
+
+        .error-message {
+            color: red;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="login-container">
+        <h1>Username Login</h1>
+        <input type="text" id="username" placeholder="Username">
+        <button onclick="login()">Login</button>
+        <div id="error-message" class="error-message"></div>
+    </div>
+
+    <script>
+        function login() {
+            const username = document.getElementById('username').value;
+            const errorMessage = document.getElementById('error-message');
+
+            if (!username) {
+                errorMessage.textContent = 'Username is required.';
+                return;
+            }
+
+            errorMessage.textContent = ''; // Clear any previous errors
+
+            // Basic validation (can be expanded)
+            if (!/^[a-zA-Z0-9]+$/.test(username)) {
+                errorMessage.textContent = 'Username must contain only letters and numbers.';
+                return;
+            }
+
+            // Simulate a successful login.  Replace with your actual backend logic
+            // and error handling.
+            setTimeout(() => {
+                window.location.href = `/users/${username}`;
+            }, 500); // Simulate a brief loading time.  Remove in production.
+        }
+    </script>
+
+</body>
+</html>
+
